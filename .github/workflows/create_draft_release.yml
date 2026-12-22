@@ -1,0 +1,32 @@
+---
+name: Create Draft Release
+concurrency: draft-release
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Setup Python 3.14
+        uses: actions/setup-python@v7.1.0
+        with: {python-version: '3.14'}
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: true
+      - name: Sync dependencies
+        run: uv sync --frozen --group dev
+      - name: Creating Draft release
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: uv run kaclm github-release --repository ${{ github.repository }} --pending-only

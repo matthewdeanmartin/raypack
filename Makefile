@@ -3,16 +3,16 @@
 
 FILES := $(wildcard **/*.py)
 
-# if you wrap everything in poetry run, it runs slower.
+# if you wrap everything in uv run, it runs slower.
 ifeq ($(origin VIRTUAL_ENV),undefined)
-    VENV := poetry run
+    VENV := uv run
 else
     VENV :=
 endif
 
-poetry.lock: pyproject.toml
+uv.lock: pyproject.toml
 	@echo "Installing dependencies"
-	@poetry install --with dev
+	@uv sync
 
 clean-pyc:
 	@echo "Removing compiled files"
@@ -29,11 +29,10 @@ clean: clean-pyc clean-test
 
 # tests can't be expected to pass if dependencies aren't installed.
 # tests are often slow and linting is fast, so run tests on linted code.
-test: clean .build_history/pylint .build_history/bandit poetry.lock
+test: clean .build_history/pylint .build_history/bandit uv.lock
 	@echo "Running unit tests"
 	$(VENV) pytest test --doctest-modules
-	$(VENV) python -m unittest discover
-	$(VENV) py.test test --cov=raypack --cov-report=html --cov-fail-under 25
+	$(VENV) pytest test --cov=raypack --cov-report=html --cov-fail-under 25
 
 .build_history:
 	@mkdir -p .build_history
@@ -89,22 +88,13 @@ mypy: .build_history/mypy
 
 deploy:
 	rm -rf dist
-	poetry version patch
-	poetry build
-	pipx uninstall raypack
-	pipx install dist/raypack-*.whl --force
+	uv build
+	uv tool install --force dist/raypack-*.whl
 
 check: test pylint bandit mypy
 
 .PHONY: publish
 publish: check
-	rm -rf dist && poetry build
+	rm -rf dist && uv build
 
-# Use github to publish
-#.PHONY: publish
-#publish_test:
-#	rm -rf dist && poetry version minor && poetry build && twine upload -r testpypi dist/*
-#
-#.PHONY: publish
-#publish: test
-#	echo "rm -rf dist && poetry version minor && poetry build && twine upload dist/*"
+# Publishing happens in GitHub Actions; run "Prepare Release" there.

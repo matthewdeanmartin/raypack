@@ -1,68 +1,58 @@
-[tool.poetry]
+[project]
 name = "raypack"
 version = "0.4.0"
 description = "Unofficial AWS Glue Ray.io packaging tool. Pure python or cross platform."
-authors = ["Matthew Martin <matthewdeanmartin@gmail.com>"]
+authors = [{ name = "Matthew Martin", email = "matthewdeanmartin@gmail.com" }]
 keywords = ["awsglue", "ray.io", "aws glue"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
-    "License :: OSI Approved :: MIT License",
     "Operating System :: OS Independent",
     "Programming Language :: Python",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
-]
-include = [
-    "raypack/**/*.py",
-    "raypack/**/*.md",
-    "raypack/**/*.txt",
-    "raypack/**/*.html",
-    "raypack/**/*.jinja",
-]
-exclude = [
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
 ]
 license = "MIT"
+license-files = ["LICENSE"]
 readme = "README.md"
-repository = "https://github.com/matthewdeanmartin/raypack"
-homepage = "https://github.com/matthewdeanmartin/raypack"
-documentation = "https://github.com/matthewdeanmartin/raypack"
+requires-python = ">=3.11"
+dependencies = [
+    # for upload to s3
+    "boto3>=1.28.71",
+    "toml>=0.10.2",
+    # raypack packages Poetry projects, so it needs Poetry at run time;
+    # don't depend on the user's own copy.
+    "poetry>=1.6.1",
+]
 
-[tool.poetry.urls]
+[project.urls]
+Repository = "https://github.com/matthewdeanmartin/raypack"
 "Bug Tracker" = "https://github.com/matthewdeanmartin/raypack/issues"
 "Change Log" = "https://github.com/matthewdeanmartin/raypack/blob/main/CHANGELOG.md"
 
-[tool.poetry.dependencies]
-python = ">=3.9, <4.0"
-# for upload to s3
-boto3 = ">=1.28.71"
-# support older version of python
-toml = ">=0.10.2"
-# don't depend on user's system or pipx poetry
-poetry = ">=1.6.1"
+[project.scripts]
+raypack = "raypack.__main__:main"
 
-[tool.poetry.scripts]
-raypack = 'raypack.__main__:main'
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
 
+[tool.hatch.build.targets.wheel]
+packages = ["raypack"]
 
-[tool.poetry.dev-dependencies]
-mdformat = ">=0.7.17"
-pytest = ">=7.4.3"
-vermin = ">=1.5.2"
-hypothesis = { extras = ["cli"], version = ">=6.88.1" }
-pre-commit = ">=3.5.0"
-mypy = ">=1.6.1"
-pylint = ">=3.0"
-pytest-cov = "*"
-ruff = ">=0.1.4"
-types-toml = "*"
-tox = ">=4.11.3"
-moto = ">=4.2.7"
+[tool.changelogmanager.versioning]
+scheme = "semver"
+
+[[tool.changelogmanager.components]]
+name = "default"
+changelog = "CHANGELOG.md"
+version_files = ["pyproject.toml"]
 
 [tool.black]
 line-length = 120
-target-version = ['py39']
+target-version = ['py311']
 include = '\.pyi?$'
 exclude = '''
 
@@ -83,15 +73,10 @@ exclude = '''
                      # the root of the project
 )
 '''
-[build-system]
-requires = ["poetry-core>=1.0.0"]
-build-backend = "poetry.core.masonry.api"
 
 [tool.pytest.ini_options]
 minversion = "6.0"
-testpaths = [
-    "tests",
-]
+testpaths = ["test"]
 junit_family = "xunit1"
 norecursedirs = ["vendor", "scripts"]
 # don't know how to do this in toml
@@ -111,7 +96,34 @@ use_parentheses = true
 
 [tool.ruff]
 line-length = 1000
+target-version = "py311"
 
+# Exclude a variety of commonly ignored directories.
+exclude = [
+    "dead_code",
+    ".bzr",
+    ".direnv",
+    ".eggs",
+    ".git",
+    ".hg",
+    ".mypy_cache",
+    ".nox",
+    ".pants.d",
+    ".ruff_cache",
+    ".svn",
+    ".tox",
+    ".venv",
+    "__pypackages__",
+    "_build",
+    "buck-out",
+    "build",
+    "dist",
+    "node_modules",
+    "venv",
+    "hide"
+]
+
+[tool.ruff.lint]
 select = [
     # pycodestyle
     "E",
@@ -143,37 +155,11 @@ ignore = [
     "PLR0913", # don't use lint for complexity constriants
 ]
 
-# Exclude a variety of commonly ignored directories.
-exclude = [
-    "dead_code",
-    ".bzr",
-    ".direnv",
-    ".eggs",
-    ".git",
-    ".hg",
-    ".mypy_cache",
-    ".nox",
-    ".pants.d",
-    ".ruff_cache",
-    ".svn",
-    ".tox",
-    ".venv",
-    "__pypackages__",
-    "_build",
-    "buck-out",
-    "build",
-    "dist",
-    "node_modules",
-    "venv",
-    "hide"
-]
 per-file-ignores = { }
 
 # Allow unused variables when underscore-prefixed.
 dummy-variable-rgx = "^(_+|(_+[a-zA-Z0-9_]*[a-zA-Z0-9]+?))$"
 
-# Assume Python 3.10.
-target-version = "py311"
 
 [tool.scriv]
 format = "md"
@@ -190,10 +176,6 @@ skips = [
 
 
 
-[tool.hatch.version]
-path = "raypack/__init__.py"
-output_file = "CHANGELOG.${config:format}"
-
 
 [tool.mypy]
 ignore_missing_imports = true
@@ -204,8 +186,21 @@ ignore_missing_imports = true
 
 [dependency-groups]
 dev = [
+    "bandit",
+    "black",
+    "hypothesis[cli]>=6.88.1",
+    "isort",
+    "keepachangelog-manager-fork>=6.12.0",
+    "mdformat>=0.7.17",
+    "moto[s3]>=5",
     "mypy>=1.8",
+    "pre-commit>=3.5.0",
     "pylint>=3.0",
+    "pytest>=7.4.3",
+    "pytest-cov",
+    "ruff>=0.1.4",
+    "types-toml",
+    "vermin>=1.5.2",
 ]
 
 [tool.uv]

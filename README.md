@@ -111,10 +111,10 @@ See [requirements_in_glue_...txt](https://github.com/matthewdeanmartin/raypack/b
 ## Contributing
 
 See above for how to develop, package and deploy your own glue code. To contribute to raypack, install and 
-run tests and linting tools with poetry and make.
+run tests and linting tools with uv and make.
 
 ```bash
-poetry install --with dev
+uv sync
 make check
 ```
 
