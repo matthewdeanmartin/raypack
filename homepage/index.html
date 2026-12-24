@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Raypack | Python ZIP packaging for AWS Glue for Ray</title>
+    <meta
+      name="description"
+      content="Explore how Raypack bundles Python code and Poetry dependencies into a ZIP for AWS Glue for Ray. Review the archive layout and native wheel limits."
+    />
+    <link rel="canonical" href="https://matthewdeanmartin.github.io/raypack/" />
+    <link rel="icon" href="mark.svg" />
+    <link rel="sitemap" type="application/xml" href="sitemap.xml" />
+    <meta property="og:title" content="Raypack | Python ZIP packaging for AWS Glue for Ray" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://matthewdeanmartin.github.io/raypack/" />
+    <meta
+      property="og:description"
+      content="Explore how Raypack bundles Python code and Poetry dependencies into a ZIP for AWS Glue for Ray. Review the archive layout and native wheel limits."
+    />
+    <meta property="og:image" content="https://matthewdeanmartin.github.io/raypack/preview.png" />
+    <meta property="og:image:alt" content="Raypack | Python ZIP packaging for AWS Glue for Ray" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareSourceCode",
+        "name": "raypack",
+        "url": "https://matthewdeanmartin.github.io/raypack/",
+        "description": "Explore how Raypack bundles Python code and Poetry dependencies into a ZIP for AWS Glue for Ray. Review the archive layout and native wheel limits.",
+        "programmingLanguage": "Python",
+        "codeRepository": "https://github.com/matthewdeanmartin/raypack",
+        "sameAs": "https://pypi.org/project/raypack/",
+        "author": { "@type": "Person", "name": "Matthew Dean Martin" }
+      }
+    </script>
+    <link rel="stylesheet" href="homepage.css" />
+    <script>
+      const root = document.documentElement;
+      try {
+        for (const key of ["theme", "mode"])
+          root.dataset[key] = localStorage.getItem("raypack:" + key) || "";
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <strong
+        ><svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 40 40"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M4 12l16-8 16 8v16l-16 8-16-8z M4 12l16 8 16-8M20 20v16M12 8l16 8v7" /></svg
+        >raypack</strong
+      >
+      <nav aria-label="Project">
+        <a href="https://github.com/matthewdeanmartin/raypack#usage">Guide</a
+        ><a href="https://github.com/matthewdeanmartin/raypack">GitHub</a>
+      </nav>
+      <div hidden id="display">
+        <label
+          >Theme
+          <select id="theme">
+            <option value="default">Blueprint</option>
+            <option value="alt">Carbon</option>
+          </select></label
+        >
+        <div role="radiogroup" aria-label="Color mode" class="modes">
+          <label title="Follow browser preference"
+            ><input type="radio" name="mode" value="auto" aria-label="Browser preference" /><span
+              ><svg
+                aria-hidden="true"
+                width="21"
+                height="21"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.8"
+              >
+                <path d="M3 4h18v13H3zM12 17v4m-5 0h10" /></svg
+              >Browser</span
+            ></label
+          ><label title="Use light colors"
+            ><input type="radio" name="mode" value="light" aria-label="Light" /><span
+              ><svg
+                aria-hidden="true"
+                width="21"
+                height="21"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.8"
+              >
+                <path
+                  d="M12 7a5 5 0 1 0 .01 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"
+                /></svg
+              >Light</span
+            ></label
+          ><label title="Use dark colors"
+            ><input type="radio" name="mode" value="dark" aria-label="Dark" /><span
+              ><svg
+                aria-hidden="true"
+                width="21"
+                height="21"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="1.8"
+              >
+                <path d="M21 14A9 9 0 0 1 10 3a9.3 9.3 0 1 0 11 11Z" /></svg
+              >Dark</span
+            ></label
+          >
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      <section class="split">
+        <div>
+          <small>Raypack · Archived project</small>
+          <h1>Pack Python for <em>Glue for Ray.</em></h1>
+          <p>
+            Build a ZIP from a Poetry project and its environment. Raypack collects your modules and
+            dependencies under a wrapper directory and filters out packaging debris.
+          </p>
+        </div>
+        <figure>
+          <figcaption>Example archive layout</figcaption>
+          <pre><code>pythonPackage.zip
+└── venv/
+    ├── my_job/
+    │   └── transform.py
+    └── dependencies_here/</code></pre>
+        </figure>
+      </section>
+      <section class="split">
+        <div>
+          <h2>Revisit the build</h2>
+          <p>
+            Run from the directory containing your Poetry project and <code>.venv</code>. Set
+            <code>outer_folder_name</code> in <code>[tool.raypack]</code> to change the wrapper.
+          </p>
+          <pre><code>pipx install raypack
+raypack --verbose</code></pre>
+        </div>
+        <div>
+          <h2>Check the target</h2>
+          <p>
+            Pure Python travels easily. For native extensions, check the Linux architecture, Python
+            version and availability of compatible wheels before deploying.
+          </p>
+          <p>This unofficial tool is archived. Test the resulting ZIP against your target runtime.</p>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <a href="https://pypi.org/project/raypack/">PyPI</a
+      ><a href="https://github.com/matthewdeanmartin/raypack/tree/main/docs">Project notes</a
+      ><a href="https://github.com/matthewdeanmartin/raypack">GitHub</a><a href="sitemap.xml">Sitemap</a>
+    </footer>
+    <script>
+      for (const input of document.querySelectorAll("#display select, #display input")) {
+        const key = input.name || input.id;
+        if (key === "mode") input.checked = input.value === (root.dataset.mode || "auto");
+        else if (root.dataset[key]) input.value = root.dataset[key];
+        input.onchange = () => {
+          root.dataset[key] = input.value;
+          try {
+            localStorage.setItem("raypack:" + key, input.value);
+          } catch {}
+        };
+      }
+      document.getElementById("display").hidden = false;
+    </script>
+  </body>
+</html>
