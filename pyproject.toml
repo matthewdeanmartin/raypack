@@ -29,6 +29,8 @@ dependencies = [
 ]
 
 [project.urls]
+Documentation = "https://github.com/matthewdeanmartin/raypack#readme"
+Homepage = "https://matthewdeanmartin.github.io/raypack/"
 Repository = "https://github.com/matthewdeanmartin/raypack"
 "Bug Tracker" = "https://github.com/matthewdeanmartin/raypack/issues"
 "Change Log" = "https://github.com/matthewdeanmartin/raypack/blob/main/CHANGELOG.md"

@@ -1,5 +1,7 @@
 # raypack
 
+[Product page](https://matthewdeanmartin.github.io/raypack/)
+
 ## Archived!
 
 I'm too poor to test this in AWS as AWS Glue is breathtakingly expensive to run.
